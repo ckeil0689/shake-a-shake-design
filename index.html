@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Shake-a-Shake — Interactive iPhone concept</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="design.css">
+<script defer src="blends.js"></script>
+<script defer src="stickers.js"></script>
+<script defer src="model.js"></script>
+<script defer src="views.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="prototype.js"></script>
+<script defer src="board.js"></script>
+</head>
+<body>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="shaker-art" viewBox="0 0 232 206">
+    <g fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round">
+      <path d="M22 67 L44 75 M18 89 L35 88 M188 111 L213 102 M195 126 L218 123 M33 144 L49 132 M184 48 L193 33"/>
+      <path fill="#fff" d="M40 43l5 8 9 2-7 6 1 9-8-4-8 4 1-9-7-6 9-2z"/>
+      <circle cx="197" cy="69" r="10" fill="#ff2e93"/><circle cx="49" cy="159" r="7" fill="#ffe600"/>
+      <path fill="#ffe600" d="M181 151l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    </g>
+    <g transform="rotate(-13 116 102)" stroke="#111111" stroke-width="4.5" stroke-linejoin="round">
+      <path d="M72 71h98l-9 101a15 15 0 0 1-15 14h-49a15 15 0 0 1-15-14z" fill="#111111"/>
+      <path d="M65 64h98l-9 101a15 15 0 0 1-15 14H90a15 15 0 0 1-15-14z" fill="#00b2ff"/>
+      <path d="M70 111c26-20 50 16 88-3l-5 53a14 14 0 0 1-14 14H90a14 14 0 0 1-14-14z" fill="#98e2ff" stroke="none"/>
+      <path d="M82 89l2 15m3 17 2 17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <rect x="63" y="46" width="102" height="25" rx="8" fill="#ffe600"/>
+      <path d="M85 46V30a9 9 0 0 1 9-9h42a9 9 0 0 1 9 9v16z" fill="#ff2e93"/>
+      <path d="M95 32h20m10 0h8M74 54h37" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="121" cy="123" r="24" fill="#ff2e93"/>
+      <path d="M123 104l-14 21h11l-2 17 16-24h-12z" fill="#ffe600" stroke-width="3"/>
+      <path d="M78 157h16m47-12h11m-14 10h13" fill="none" stroke-linecap="round" stroke-width="3"/>
+    </g>
+  </symbol>
+  <symbol id="burst-art" viewBox="0 0 140 120">
+    <path d="M70 5l12 18 21-14 2 22 22-4-7 20 16 13-17 10 8 21-23-4-3 21-21-10-10 17-11-18-22 11-2-21-22 5 7-21L4 60l17-12-8-20 23 3 2-22 20 14z" fill="#ffe600" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <!-- Milk, bowl, bowl-spoon, and pepper adapt Tabler Icons (MIT). See assets/THIRD-PARTY-NOTICES.txt. -->
+  <symbol id="food-oat-milk" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 6h8v-2a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1z" fill="#ffe600"/>
+      <path d="m16 6 1.094 1.759A6 6 0 0 1 18 10.929V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8.071a6 6 0 0 1 .906-3.17L8 6z" fill="#fff"/>
+      <circle cx="12" cy="16" r="2" fill="#00b2ff"/><path d="M10 10h4"/>
+    </g>
+  </symbol>
+  <symbol id="food-banana" viewBox="0 0 24 24">
+    <path d="m17.5 3 2.5 1-.7 2.6c1.7 3.8-.2 8.3-3.1 10.9C12 21.3 6 22 3.4 19.3c-.9-.9-.1-2 .9-1.7 4.8.8 7.7-1 9.7-4.1 1.6-2.4 2-4.5 2.4-6.8z" fill="#ffe600" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"/>
+    <path d="M6.7 19c4.4-.2 7.7-2.1 9.7-6.3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="food-cocoa" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+      <path d="M5 8c1.4-3 3.4-3.1 5.3-2.6 2.1-2 4.4-1.7 5.7.3 1.2-.3 2.1.6 3.1 2.3" fill="#aa6144"/>
+      <path d="M4 8h16a1 1 0 0 1 1 1v.5c0 1.5-2.517 5.573-4 6.5v1a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-1c-1.687-1.054-4-5-4-6.5V9a1 1 0 0 1 1-1z" fill="#fff0cc"/>
+    </g>
+  </symbol>
+  <symbol id="food-miso" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 11h16a1 1 0 0 1 1 1v.5c0 1.5-2.517 5.573-4 6.5v1a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-1c-1.687-1.054-4-5-4-6.5V12a1 1 0 0 1 1-1z" fill="#ff2e93"/>
+      <ellipse cx="8" cy="5" rx="3" ry="2" fill="#fff0cc"/><path d="M11 5h9"/>
+    </g>
+  </symbol>
+  <symbol id="food-sesame" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <ellipse cx="7" cy="8" rx="2.7" ry="4.3" transform="rotate(-38 7 8)"/>
+      <ellipse cx="17" cy="8" rx="2.6" ry="4.2" transform="rotate(32 17 8)"/>
+      <ellipse cx="12" cy="17" rx="2.7" ry="4.3" transform="rotate(40 12 17)"/>
+    </g>
+  </symbol>
+  <symbol id="food-chipotle" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 11c0 2.21-2.239 4-5 4s-5-1.79-5-4a8 8 0 1 0 16 0 3 3 0 0 0-6 0" fill="#ff2e93"/>
+      <path d="M16 8c0-2 2-4 4-4" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="status-icons" viewBox="0 0 54 16">
+    <path fill="currentColor" d="M1 14h3v-4H1zm5 0h3V8H6zm5 0h3V5h-3zm5 0h3V2h-3z"/>
+    <path d="M21 7q6-7 12 0m-10 2q4-5 8 0m-6 2q2-3 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="27" cy="13.5" r="1" fill="currentColor"/>
+    <rect x="36" y="4" width="15" height="9" rx="2" fill="none" stroke="currentColor"/><path fill="currentColor" d="M38 6h11v5H38zm14 1h2v3h-2z"/>
+  </symbol>
+  <symbol id="i-shake" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pantry" viewBox="0 0 24 24"><path d="M6 3h12v4l2 4v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9l2-4zm0 4h12M4 13h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4zm4 5h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m14 14 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="17" r="2" fill="var(--paper)" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0Z" stroke-linejoin="round"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 6c5-6 14-1 9 6Z" fill="var(--heart,none)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M6 9H4v12h16V9h-2M12 15V2M7 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.9 1c.1 1.4-.5 2.7-1.3 3.6-.8 1-2.1 1.7-3.5 1.6-.1-1.3.5-2.6 1.3-3.5.8-.9 2.2-1.6 3.5-1.7ZM20 8.5c-3.4 2.2-3.2 6.9.7 8.5-.8 2.2-2.8 5.9-5 5.9-1.3 0-2.1-.9-3.8-.9s-2.4.9-3.8.9c-2.2 0-5.8-5.9-5.8-10 0-3.7 2.4-6.4 5.6-6.4 1.4 0 2.9 1 4 1 1 0 2.6-1.1 4.3-1.1 1.6 0 2.9.7 3.8 2.1Z"/></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.6 12.25c0-.78-.07-1.55-.2-2.25H12v4.26h5.94a5.08 5.08 0 0 1-2.2 3.34v2.76h3.56c2.09-1.92 3.3-4.75 3.3-8.11Z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.3-2.64l-3.56-2.76c-.98.65-2.22 1.04-3.74 1.04-2.87 0-5.3-1.94-6.17-4.55H2.15v2.84A11 11 0 0 0 12 23Z"/><path fill="#fbbc05" d="M5.83 14.09a6.66 6.66 0 0 1 0-4.18V7.07H2.15A11 11 0 0 0 1 12c0 1.77.42 3.44 1.15 4.93Z"/><path fill="#ea4335" d="M12 5.36c1.62 0 3.08.56 4.24 1.66l3.17-3.16A10.63 10.63 0 0 0 12 1a11 11 0 0 0-9.85 6.07l3.68 2.84C6.7 7.3 9.13 5.36 12 5.36Z"/></symbol>
+</svg>
+<a class="skip" href="#device">Skip to the iPhone</a>
+<header class="mast wrap">
+  <a class="wordmark" href="#screens"><span class="brand-mark yellow"><svg aria-hidden="true"><use href="#i-shake"/></svg></span>Shake-a-Shake</a>
+  <nav aria-label="Concept board"><a href="#screens">Try it</a><a href="#library">All screens</a><a href="#tokens">Design kit</a><a href="#motion">Motion &amp; sound</a><a href="#artwork">Drink studio</a><a href="#operations">Staff view</a></nav>
+</header>
+<main class="wrap">
+  <section id="screens" class="stage" aria-labelledby="headline">
+    <div class="lead">
+      <span class="pill blue">iPhone · Interactive concept</span>
+      <h1 id="headline">A shake<br>of your <em>own.</em></h1>
+      <p>Shake something up on your own, or discover what other kitchens are making.</p>
+      <details class="tour" open>
+        <summary>Meet the community</summary>
+        <ol>
+          <li>Sign in with a demo provider and pick a sticker. Or browse as a guest.</li>
+          <li>Open <b>Feed</b>, search for mango and tap a creator’s handle. Try Follow, Save and Share.</li>
+          <li>Tap your sticker to edit your profile or switch to <b>Local only</b> under Account &amp; privacy.</li>
+        </ol>
+        <button type="button" class="btn" data-scene="creator">Try a creator profile</button>
+      </details>
+      <details class="tour">
+        <summary>From pantry to publication</summary>
+        <ol>
+          <li>In <b>Pantry</b>, pick oat milk, frozen banana and cocoa. Use your pantry.</li>
+          <li>Keep <b>Classic</b>. Tap <b>Shake it</b> for Choco Cloud.</li>
+          <li>Customize → <b>Wild</b>. Switch to <b>Open</b> and add white miso. Check the soy label.</li>
+          <li>Save the new recipe, preview the post and submit it for review.</li>
+        </ol>
+        <button type="button" class="btn primary" data-scene="empty">Start with an empty pantry</button>
+      </details>
+      <p class="caption">No real sign-in, email, uploads or sensor access. Only the “Local only” preference persists when browser storage is available. Screen examples are separate sessions.</p>
+    </div>
+    <div class="stage-phone">
+      <div id="device" class="phone" tabindex="-1" aria-label="Interactive Shake-a-Shake prototype" role="region"></div>
+      <div id="announcer" class="sr" role="status"></div>
+    </div>
+    <aside class="inspector stack" aria-label="Prototype controls">
+      <div class="board-card stack">
+        <div class="row"><span class="eyebrow">Preview</span><button class="link" id="reset" type="button">Reset demo</button></div>
+        <label>Screen or state<select id="scene"></select></label>
+        <label>Appearance<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Viewport<select id="size"><option value="standard">390 × 844 pt</option><option value="small">375 × 667 pt</option><option value="wide">430 × 932 pt</option></select></label>
+        <label class="check"><input type="checkbox" id="large-text">200% app text</label>
+        <label class="check"><input type="checkbox" id="sound-effects">Sound effects for the phone</label>
+        <label class="check"><input type="checkbox" id="offline">Simulate offline</label>
+      </div>
+      <div id="context" class="board-card stack"></div>
+      <a class="btn" href="#library">Browse every screen ↓</a>
+    </aside>
+  </section>
+
+  <section id="library" aria-labelledby="library-title">
+    <header class="section-title"><div><span class="eyebrow">01 / Screen library</span><h2 id="library-title">From tap to post.</h2></div><p>Open any state to try it in the phone. Each example starts its own session. The tabs inside the phone keep your place.</p></header>
+    <label class="sheet-picker">Compare mockups<select id="compare"></select></label>
+    <div id="contact-sheet" class="contact-sheet"></div>
+    <div class="section-title"><h3 id="count"></h3><label>Find a screen<input id="find" type="search" placeholder="Try “remix” or “offline”"></label></div>
+    <div id="directory" class="tiles"></div>
+  </section>
+
+  <section id="tokens" aria-labelledby="kit-title">
+    <header class="section-title"><div><span class="eyebrow">02 / Design system</span><h2 id="kit-title">Candy ink.</h2></div><p>Quiet reading surfaces, comic outlines and a single lemon action. Change the <a href="#appearance">preview settings</a> to inspect both appearances and larger type.</p></header>
+    <div class="swatches">
+      <div class="pink">Bubblegum Magenta<b>#FF2E93</b></div><div class="yellow">Sour Lemon<b>#FFE600</b></div><div class="blue">Blue Raspberry<b>#00B2FF</b></div><div class="purple">Grape Soda<b>#6A00F4</b></div><div class="ink">Comic Ink<b>#111111</b></div>
+    </div>
+    <div class="tiles kit">
+      <article class="board-card stack">
+        <h3>Type &amp; measure</h3>
+        <div class="display">Fredoka 700</div>
+        <p>Inter 400–700 for body text. The system face keeps platform controls familiar.</p>
+        <p class="numbers">I l 1 · O 0 · ½ tsp · 180 ml</p>
+        <dl><dt>Caption / body</dt><dd>14 / 17 pt</dd><dt>Title / card</dt><dd>21 / 27 pt</dd><dt>Hero / section / brand</dt><dd>33 / 41 / 52 pt</dd></dl>
+        <p>1.5× reading height. Let text grow; stack controls instead of shrinking the type.</p>
+      </article>
+      <article class="board-card stack">
+        <h3>Action states</h3>
+        <div class="specimen stack">
+          <button class="btn primary" id="sample-button">Press to save</button>
+          <span class="btn primary pressed">Pressed</span>
+          <span class="btn focus-sample">Keyboard focus</span>
+          <button class="btn" disabled>Save unavailable</button>
+          <span class="btn" aria-busy="true">Working…</span>
+          <div class="seg"><span class="btn selected">✓ Selected</span><span class="btn">Resting</span></div>
+        </div>
+        <p class="caption">Pair disabled actions with a reason. Keep focus distinct from selection.</p>
+      </article>
+      <article class="board-card stack">
+        <h3>Feedback</h3>
+        <div class="specimen stack">
+          <div class="note good"><b>Saved.</b> Only on this device.</div>
+          <div class="note warn"><b>Check:</b> Contains soy.</div>
+          <div class="note bad"><b>Needs edits.</b> Add a preparation step.</div>
+          <div class="note"><b>Offline.</b> Keep your draft.</div>
+        </div>
+        <p>Words and symbols carry state. Minimum contrast: 4.5:1 for regular type; 3:1 for large type and meaningful controls.</p>
+      </article>
+      <article class="board-card stack">
+        <h3>Spacing &amp; shape</h3>
+        <div id="ruler"></div>
+        <div class="row"><span class="box-demo blue">8</span><span class="box-demo rose">14</span><span class="box-demo yellow">22</span></div>
+        <p>Tiles, controls and cards. Give custom targets at least 44 × 44 pt and 8 pt of separation.</p>
+        <p>2–3 pt outlines. Hard shadows: 2 pt secondary, 4 pt primary, 6 pt lifted. Compress to zero on press.</p>
+      </article>
+      <article class="board-card stack">
+        <h3>Ingredient language</h3>
+        <div id="icons" class="icon-grid"></div>
+        <p>Keep ingredient names visible. The bolt means flavor surprise, not safety, popularity or heat.</p>
+        <p><b>Classic</b> 1–2 · <b>Twist</b> 1–3 · <b>Wild</b> 1–5</p>
+      </article>
+      <article class="board-card stack" id="identity">
+        <h3>Entry &amp; privacy</h3>
+        <p>Offer sign-in, guest discovery and device-only use together. No preselected provider.</p>
+        <div class="row"><span class="pill yellow"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Local only</span><b>Network off</b></div>
+        <button class="btn" data-scene="welcome">Try first launch</button>
+      </article>
+      <article class="board-card stack">
+        <h3>Creator identity</h3>
+        <p>A food sticker and a permanent @handle identify the maker. Use the same byline in search, posts and profiles.</p>
+        <button class="btn" data-scene="editProfile">Try the profile editor</button>
+      </article>
+      <article class="board-card stack">
+        <h3>Community actions</h3>
+        <p>Likes and follows belong to an account. Saves belong to this phone. Share previews exactly what’s copied.</p>
+        <button class="btn" data-scene="shared">Try sharing</button>
+      </article>
+      <article class="board-card stack" id="concepts">
+        <h3>One visual direction</h3>
+        <div class="banner pink"><b class="display">Pocket Sticker</b><p>One illustrated gesture and one primary action for Shake.</p></div>
+        <div class="banner ice"><b class="display">Blend Lab</b><p>Use the controls-first layout in Pantry and recipe editing.</p></div>
+        <p>Keep the same four native destinations and a centered title across both.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="motion">
+    <header class="section-title"><div><span class="eyebrow">03 / Motion &amp; sound</span><h2>Snap. Rattle. Pop.</h2></div><p>Short, soft effects inspired by thick sticker edges, ice in a cup and a bubblegum pop. No music or blender hum.</p></header>
+    <div class="pair">
+      <div class="board-card stack">
+        <div id="motion-stage"></div>
+        <label>Timing<select id="timing"><option value="800">800 ms · five beats</option><option value="620">620 ms · comparison</option><option value="130">130 ms · fade only</option></select></label>
+        <div class="actions">
+          <button class="btn primary" id="play-with-sound">Play with sound</button>
+          <button class="btn" id="play">Play silently</button>
+        </div>
+        <p id="motion-status" class="caption" role="status">No sensor needed. Play with sound auditions the cue without changing the phone’s setting.</p>
+      </div>
+      <div class="board-card stack">
+        <h3>The five beats</h3>
+        <ol class="beats">
+          <li><b>0–80 ms · Anticipate</b> A soft plastic snap and an optional light haptic acknowledge the input.</li>
+          <li><b>80–330 ms · Mix</b> Three quiet ice taps follow the ingredients into the cup.</li>
+          <li><b>330–480 ms · Transform</b> Reveal the blend color. Leave a beat of silence.</li>
+          <li><b>480–700 ms · Pop</b> A rounded bubble pop lands as the drink appears.</li>
+          <li><b>700–800 ms · Settle</b> No sound or movement competes with reading.</li>
+        </ol>
+        <p>Reduce Motion uses a single fade and soft pop, with no rattle. Haptics are separate and will be tested on iPhone.</p>
+        <div class="actions" role="group" aria-label="Audition other sounds">
+          <button class="btn" data-audition="tap">Hear a button click</button>
+          <button class="btn" data-audition="save">Hear a save</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="artwork">
+    <header class="section-title"><div><span class="eyebrow">04 / Illustration studio</span><h2>Drinks in ink.</h2></div><p>Try a vessel and change the ingredients. Only an explicit swirl or topping belongs on the drink. The same recipe drives both sizes.</p></header>
+    <div class="pair">
+      <div class="board-card stack">
+        <label>Drink style<select id="art-kind"><option value="smoothie">Smoothie</option><option value="protein">Protein shake</option><option value="frozen">Frozen blend</option></select></label>
+        <label>Blended with oat milk<select id="art-fruit"><option value="berry">Blueberries</option><option value="banana">Frozen banana</option><option value="mango">Mango</option><option value="strawberry">Strawberries</option></select></label>
+        <label>Second ingredient<select id="art-extra"><option value="">None</option><option value="banana">Frozen banana</option><option value="cocoa">Cocoa powder</option><option value="strawberry">Strawberries</option><option value="miso">White miso · trace</option></select></label>
+        <label>Finish<select id="art-finish"><option value="">Plain</option><option value="swirl">Blueberry swirl</option><option value="topping">Cacao nib topping</option></select></label>
+      </div>
+      <div class="board-card studio blue" id="art-output"></div>
+    </div>
+    <p class="credits">Original SVG studies: <a href="assets/berry-oat-blast.svg">Berry Oat Blast</a> · <a href="assets/vanilla-protein-shake.svg">Vanilla Protein Shake</a> · <a href="assets/THIRD-PARTY-NOTICES.txt">Artwork credits</a> · <a href="assets/inter-OFL.txt">Inter license</a> · <a href="assets/fredoka-OFL.txt">Fredoka license</a></p>
+  </section>
+  <section id="operations">
+    <header class="section-title"><div><span class="eyebrow">05 / Staff simulation</span><h2>Behind the Feed.</h2></div><p>Separate from the iPhone app. Reviewers see submissions and reports, not a person’s pantry. Actions here affect only the current example session.</p></header>
+    <div id="queues" class="tiles"></div>
+  </section>
+</main>
+<footer class="wrap mast"><b>Shake-a-Shake · Design review</b><nav aria-label="Design review"><a href="#screens">Back to phone ↑</a></nav></footer>
+</body>
+</html>

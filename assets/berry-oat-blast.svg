@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 156" role="img" aria-labelledby="title">
+  <title id="title">Berry Oat Blast smoothie sticker</title>
+  <!-- Cup outline adapted from Tabler Icons bubble-tea-2 (MIT); see THIRD-PARTY-NOTICES.txt. -->
+  <defs>
+    <path id="cup" d="M6.05 9h11.9l-1.478 8.69c-.25 1.463-.374 2.195-.936 2.631-1.2.931-6.039.88-7.172 0-.562-.436-.687-1.168-.936-2.632L6.05 9z"/>
+  </defs>
+  <g fill="none" stroke="#111111" stroke-width="3.8" stroke-linecap="round">
+    <path d="M19 48l-9-9m13 26-15-2m111-16 9-11m-4 26 10-2m-110 54-12 5"/>
+    <path d="m25 94 3 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffe600" stroke-width="2.7" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(5 10) scale(5.35)" stroke="#111111" stroke-width=".82" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#cup" x="1" y="1" fill="#111111"/>
+    <use href="#cup" fill="#ffd3e8"/>
+    <path d="M7 14c.593.642 1.484 1.017 2.5 1 1.016.017 1.907-.358 2.5-1s1.484-1.017 2.5-1c1.016-.017 1.907.358 2.5 1l-.528 3.69c-.25 1.463-.374 2.195-.936 2.631-1.2.931-6.039.88-7.172 0-.562-.436-.687-1.168-.936-2.632z" fill="#6a00f4" stroke="none"/>
+    <use href="#cup" fill="none"/>
+    <path d="M6 9l.514-1.286a5.908 5.908 0 0 1 10.972 0L18 9" fill="#ffe600"/>
+    <path d="M13.5 6.5 16 2" stroke-width="2.1"/>
+    <path d="M13.5 6.5 16 2" stroke="#ff2e93" stroke-width="1.15"/>
+    <path d="M15.35 3.15l.54.32M8.2 7.1c.35-.7.92-1.15 1.55-1.39M8.35 11.4l.35 1.98" stroke="#fff" stroke-width=".68"/>
+    <path d="M5 9h14" stroke-width="1.15"/>
+    <path d="M11.5 14.9l.77 1.42 1.62.27-1.14 1.15.19 1.63-1.44-.72-1.44.72.19-1.63-1.14-1.15 1.62-.27z" fill="#ffe600" stroke-width=".48"/>
+  </g>
+  <g stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M111 116c0-8 9-13 16-11-2 7-8 11-16 11z" fill="#ffe600"/>
+    <circle cx="110" cy="122" r="10" fill="#00b2ff"/><circle cx="120" cy="131" r="9" fill="#ff2e93"/>
+    <path d="m107 117 2 2 2-2m8 10 2 1 2-1" fill="none" stroke="#fff" stroke-width="1.9"/>
+  </g>
+</svg>

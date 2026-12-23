@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 156" role="img" aria-labelledby="title">
+  <title id="title">Vanilla protein shake sticker</title>
+  <!-- Cup outline adapted from Tabler Icons milkshake (MIT); see THIRD-PARTY-NOTICES.txt. -->
+  <defs>
+    <path id="cup" d="M7 13h10l-1.81 7.243a1 1 0 0 1-.97.757H9.78a1 1 0 0 1-.97-.757z"/>
+    <path id="lid" d="M6 11a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/>
+  </defs>
+  <g fill="none" stroke="#111111" stroke-width="3.8" stroke-linecap="round">
+    <path d="M23 45l-8-13m8 31-13-3m104-18 10-9m-4 23 14-1m-21 58 11 8"/>
+    <path d="m23 102 3 7 8 2-8 3-3 7-3-7-7-3 7-2z" fill="#00b2ff" stroke-width="2.7" stroke-linejoin="round"/>
+    <path d="m117 72 3 7 8 2-8 3-3 7-3-7-7-3 7-2z" fill="#ffe600" stroke-width="2.7" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(2 5) scale(5.65)" stroke="#111111" stroke-width=".82" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#cup" x="1" y="1" fill="#111111"/>
+    <use href="#lid" x="1" y=".85" fill="#111111"/>
+    <use href="#cup" fill="#00b2ff"/>
+    <path d="M7.58 15.32c2.35-1.66 3.63 1.76 8.87-.13l-1.26 5.053a1 1 0 0 1-.97.757H9.78a1 1 0 0 1-.97-.757z" fill="#c9efff" stroke="none"/>
+    <use href="#cup" fill="none"/>
+    <path d="M17 10a5 5 0 0 0-10 0z" fill="#fff0cc"/>
+    <path d="M12 5V3" stroke-width="2.42"/>
+    <path d="M12 5V3" stroke="#ffe600" stroke-width=".95"/>
+    <use href="#lid" fill="#ff2e93"/>
+    <path d="M7.7 11.1h2.9M8.9 8.4c.32-.69.81-1.19 1.43-1.54" fill="none" stroke="#fff" stroke-width=".62"/>
+    <circle cx="12.3" cy="17" r="2.3" fill="#ffe600" stroke-width=".55"/>
+    <path d="m12.44 15.23-1.36 2.02h1.04l-.19 1.65 1.54-2.31h-1.19z" fill="#ff2e93" stroke-width=".35"/>
+  </g>
+</svg>

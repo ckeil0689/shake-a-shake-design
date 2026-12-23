@@ -93,8 +93,6 @@ input[type=checkbox] { width: 24px; height: 24px; flex: none; accent-color: var(
 header.mast { border-bottom: var(--line); }
 .mast nav a { min-height: 44px; display: inline-flex; align-items: center; }
 .wordmark { gap: 12px; font-size: var(--heading); font-weight: 700; text-decoration: none; }
-.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border: var(--bold); border-radius: var(--control); box-shadow: var(--small-shadow); transform: rotate(-7deg); }
-.brand-mark svg { width: 28px; height: 28px; }
 main > section { margin-block: 64px; scroll-margin-block: 16px; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--width)) minmax(0, 1fr); align-items: start; gap: clamp(20px,4vw,60px); margin-block: 32px 64px; }
 .lead { display: grid; justify-items: start; gap: 20px; padding-top: 20px; }
